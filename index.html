@@ -1,0 +1,1143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Childhood Memories</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Caveat+Brush&family=Kalam:wght@300;400;700&family=Dancing+Script:wght@500;700&family=Pacifico&display=swap" rel="stylesheet">
+<style>
+/* ============ COLOURS & FONTS (change here) ============ */
+:root{
+  --paper:#fffaf0;     /* book page colour */
+  --paper-edge:#e9dfc4;
+  --ink:#2b2118;       /* outline / text colour */
+  --sticky:#fbe27a;    /* sticky note */
+  --title-font:'Caveat Brush', cursive;
+  --fancy-font:'Pacifico', cursive;
+  --body-font:'Kalam', cursive;          /* fonts from our typography research (blog): */
+  --deco-font:'Dancing Script', cursive; /* Pacifico & Caveat Brush = headings, Kalam = stories, Caveat = notes, Dancing Script = small decorative bits */
+  --note-font:'Caveat', cursive;
+  --line-paper:#cbbd9f;  /* outlines: a few shades darker than what they go round, never black */
+  --line-white:#d3c8b2;
+  --u:1px;             /* shelf unit (shrinks on phones) */
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{background:#f3e6c8;color:var(--ink);font-family:var(--body-font);font-size:16.5px;line-height:1.5;overflow-x:hidden}
+
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:linear-gradient(rgba(250,236,203,.84),rgba(250,236,203,.84)),url(images/bg-plaid.jpg) center/cover}
+button{font:inherit;color:inherit}
+img{max-width:100%}
+
+/* ============ HOME / BOOKSHELF ============ */
+.home{position:relative;overflow:hidden;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:44px 14px 40px;text-align:center}
+.home > *:not(.deco){position:relative;z-index:1}
+.deco{position:absolute;filter:drop-shadow(2px 3px 3px rgba(0,0,0,.28));z-index:0;transition:scale .22s cubic-bezier(.3,1.6,.5,1),rotate .22s ease;cursor:default}
+.deco:hover{scale:1.14;rotate:4deg}
+.d1{left:2%;bottom:3%;width:min(150px,12vw);transform:rotate(-4deg)}
+.d2{right:2.5%;bottom:3%;width:min(110px,9vw);transform:rotate(6deg)}
+.d3{left:7%;top:8%;width:min(130px,12vw);transform:rotate(-12deg)}
+.d4{right:7%;top:9%;width:min(130px,12vw);transform:rotate(10deg)}
+.d5{left:5%;top:42%;width:min(96px,8vw);transform:rotate(-8deg)}
+.d6{right:5%;top:44%;width:min(92px,8vw);transform:rotate(12deg)}
+.d7{left:24%;top:9%;width:min(84px,8vw);transform:rotate(14deg)}
+.d8{right:25%;top:7%;width:min(90px,8vw);transform:rotate(-10deg)}
+.d9{left:15%;bottom:5%;width:min(80px,7vw);transform:rotate(10deg)}
+.d10{right:14%;bottom:6%;width:min(84px,7vw);transform:rotate(-8deg)}
+@media (max-width:1050px){.d5,.d6,.d9,.d10{display:none}}
+
+/* title: a paper card held by a clip */
+.title-card{position:relative;width:min(400px,86vw);margin:26px 0 34px;padding:34px 22px 20px;transform:rotate(-1.2deg)}
+.title-card::after{content:"";position:absolute;inset:0;z-index:-1;background:url(images/crumple-2.jpg) center/cover,#fffdf6;background-blend-mode:multiply;border:2.5px solid var(--line-paper);border-radius:6px;box-shadow:4px 6px 0 rgba(43,33,24,.22)}
+.title-card::before{content:"";position:absolute;inset:10px -12px -12px 10px;z-index:-2;border:2.5px solid #7f9cc6;border-radius:6px;transform:rotate(2.4deg);
+  background:#fff repeating-conic-gradient(#a9c4ea 0 25%,#fff 0 50%) 0 0/26px 26px}
+.title-card .clip{position:absolute;top:-50px;left:50%;width:96px;margin-left:-48px;filter:drop-shadow(2px 3px 2px rgba(0,0,0,.25))}
+.title-card .bow{position:absolute;right:-28px;bottom:-26px;width:76px;transform:rotate(12deg);filter:drop-shadow(2px 3px 2px rgba(0,0,0,.25));transition:scale .22s cubic-bezier(.3,1.6,.5,1)}
+.title-card .bow:hover{scale:1.14}
+.site-name{font-family:var(--note-font);font-size:22px;font-weight:700;margin:0;opacity:.75}
+.title-card h1{font-family:var(--fancy-font);font-weight:400;font-size:clamp(28px,8vw,38px);margin:0;line-height:1.3}
+.title-card .sub{font-family:var(--note-font);font-size:21px;line-height:1.15;margin:4px 0 0}
+
+.shelves{display:inline-grid;grid-template-columns:max-content max-content;column-gap:calc(4*var(--u));align-items:end;filter:drop-shadow(0 10px 10px rgba(0,0,0,.28))}
+.row{display:contents}
+.books{display:flex;align-items:flex-end;gap:calc(4*var(--u))}
+#booksA{padding-left:calc(22*var(--u))}
+#booksB{padding-right:calc(22*var(--u))}
+.book,.jar-btn{width:calc(var(--w)*var(--u));height:calc(var(--h)*var(--u));flex:none;padding:0;border:0;background:none;cursor:pointer;transition:transform .25s ease;-webkit-tap-highlight-color:transparent}
+.book img{display:block;width:100%;height:100%}
+/* the jar: empty glass, crumpled paper balls inside, label on top */
+.jar-stack{position:relative;display:block;width:100%}
+.jar-stack > img.base{display:block;width:100%}
+.jar-stack .balls{position:absolute;left:7%;right:7%;bottom:3.5%;height:40%;display:flex;flex-wrap:wrap-reverse;justify-content:center;align-content:flex-start;z-index:1}
+.jar-stack .ball{width:36%;margin:-4.5% -3.5%;transform:rotate(var(--rot));background:none;border:0;padding:0;line-height:0;-webkit-tap-highlight-color:transparent}
+.jar-stack .ball img{width:100%;filter:drop-shadow(1px 2px 2px rgba(0,0,0,.25))}
+.jar-stack .glass{position:absolute;inset:0;width:100%;opacity:.2;pointer-events:none;z-index:2}
+.jar-stack .label{position:absolute;left:13.81%;top:20%;width:73.13%;pointer-events:none;z-index:3}
+.jar-big .ball{cursor:pointer;transition:transform .2s}
+.jar-big .ball:hover,.jar-big .ball:focus-visible{transform:translateY(-12px) rotate(0) scale(1.1);z-index:5}
+.jar-big .ball.read{opacity:.6}
+.book{transform:translateY(var(--ly,0px)) rotate(var(--r,0deg));transform-origin:0 100%}
+.book:hover,.book:focus-visible{--ly:calc(-14*var(--u))}
+/* 2000 and 2010 lean to the left onto 1990, like in the sketch; the jar stands on its own after a gap */
+.book.lean{--r:-12deg}
+.book.lean.first-lean{margin-left:calc(44*var(--u))}
+.book.lean + .book.lean{margin-left:calc(-3*var(--u))}
+.jar-btn{margin-left:calc(46*var(--u))}
+.submit-b.desk{margin-left:calc(16*var(--u))}
+.submit-b.phone{display:none}
+.jar-btn:hover,.jar-btn:focus-visible{transform:translateY(calc(-8*var(--u))) rotate(-3deg)}
+.book:focus-visible,.jar-btn:focus-visible{outline:3px dashed var(--ink);outline-offset:4px}
+.shelf-img{display:block;width:100%;margin-top:-2px}
+.one-shelf{grid-column:1/-1;width:0;min-width:100%}
+.row-shelf{display:none}
+.hint{font-family:var(--note-font);font-size:21px;margin:34px 0 0;background:url(images/crumple-3.jpg) center/cover,#fffdf6;background-blend-mode:multiply;border:2px solid var(--line-paper);padding:3px 18px;transform:rotate(-1.5deg);box-shadow:3px 4px 0 rgba(0,0,0,.2)}
+
+@media (max-width:760px){
+  :root{--u:min(1px,calc((100vw - 28px) / 392))}
+  .shelves{display:flex;flex-direction:column;align-items:center;gap:26px}
+  .row{display:flex;flex-direction:column;width:calc(392*var(--u))}
+  /* phone, bottom shelf: the jar first, 2000 & 2010 leaning on it, then "Submit your own" */
+  .jar-btn{order:-1;margin-left:0}
+  .book.lean.first-lean{margin-left:calc(38*var(--u))}
+  .books{justify-content:center;padding:0 !important}
+  .one-shelf{display:none}.row-shelf{display:block}
+  .hint{font-size:19px;margin-top:28px}
+  .d5,.d6,.d7,.d8,.d9,.d10{display:none}
+  .d1{width:74px;left:2%;bottom:1%}.d2{width:54px;right:3%;bottom:1%}
+  .d3{width:58px;left:3%;top:1.5%}.d4{width:60px;right:3%;top:1.5%}
+}
+
+/* ============ OVERLAY (blurred background) ============ */
+.overlay{position:fixed;inset:0;z-index:10;display:none;overflow-x:hidden;overflow-y:auto;align-items:center;justify-content:center;padding:64px 12px 20px;
+  background:rgba(250,248,240,.35);backdrop-filter:blur(7px);-webkit-backdrop-filter:blur(7px)}
+.overlay.open{display:flex}
+.close-btn{position:fixed;top:12px;right:14px;z-index:12;background:var(--paper);border:2.5px solid var(--line-paper);border-radius:50%;width:44px;height:44px;font-size:22px;cursor:pointer;line-height:1}
+.back-hint{position:fixed;top:18px;left:18px;z-index:12;font-family:var(--note-font);font-size:20px;opacity:.85;text-shadow:0 1px 2px #fff;pointer-events:none}
+.stage{position:relative;animation:pop .35s ease}
+@keyframes pop{from{transform:scale(.85) translateY(20px);opacity:0}to{transform:none;opacity:1}}
+
+/* ============ THE OPEN BOOK ============ */
+.open-book{--cover:#6db5cf;--tex:url(images/tex-twill.jpg);position:relative;width:min(1040px,96vw)}
+.book-body{position:relative;z-index:1;height:min(640px,calc(100vh - 176px));height:min(640px,calc(100dvh - 176px));perspective:2600px}
+.tabs{position:absolute;top:-54px;left:0;right:0;display:flex;justify-content:center;gap:clamp(6px,3vw,30px);z-index:0;transition:opacity .3s}
+.tab{width:60px;height:100px;border:0;background:var(--img) center top/100% auto no-repeat;cursor:pointer;padding:var(--pt,12px) 0 0;display:flex;align-items:flex-start;justify-content:center;
+  filter:drop-shadow(1.2px 0 0 color-mix(in srgb,var(--c) 58%,#000)) drop-shadow(-1.2px 0 0 color-mix(in srgb,var(--c) 58%,#000)) drop-shadow(0 -1.2px 0 color-mix(in srgb,var(--c) 58%,#000)) drop-shadow(0 1.2px 0 color-mix(in srgb,var(--c) 58%,#000));
+  font-family:var(--title-font);font-size:17px;border-radius:5px 5px 0 0;transform:translateY(6px);transition:transform .2s}
+.tab:hover,.tab:focus-visible{transform:translateY(-3px)}
+.tab.active{transform:translateY(-8px)}
+.cover-board{position:relative;z-index:1;height:100%;padding:11px 17px;background:var(--tex) center/cover,var(--cover);background-blend-mode:overlay;border:2.5px solid color-mix(in srgb,var(--cover) 58%,#000);border-radius:12px;box-shadow:0 16px 26px rgba(0,0,0,.32)}
+.cover-board::after{content:"";position:absolute;top:0;bottom:0;left:50%;width:18px;margin-left:-9px;background:linear-gradient(90deg,transparent,rgba(0,0,0,.16),transparent);pointer-events:none}
+.spread{position:relative;display:grid;grid-template-columns:1fr 1fr;height:100%;perspective:2600px}
+.page{position:relative;min-width:0;background-color:var(--paper);background-image:url(images/page-paper.jpg);background-size:100% auto;background-repeat:repeat-y;background-attachment:local;padding:26px 34px 22px;overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain}
+.page.left{border-radius:5px 0 0 5px;background-image:linear-gradient(90deg,transparent 86%,rgba(90,60,20,.17)),url(images/page-paper.jpg);box-shadow:-3px 0 0 var(--paper-edge),-5px 0 0 #cfc4a5,-7px 0 0 var(--paper-edge)}
+.page.right{border-radius:0 5px 5px 0;background-image:linear-gradient(270deg,transparent 86%,rgba(90,60,20,.17)),url(images/page-paper.jpg);box-shadow:3px 0 0 var(--paper-edge),5px 0 0 #cfc4a5,7px 0 0 var(--paper-edge)}
+
+/* page-turn pieces */
+.mask,.leaf{position:absolute;top:0;height:100%;width:50%}
+.mask{z-index:4}
+.mask.L,.leaf.L{left:0}.mask.R,.leaf.R{left:50%}
+.mask > .page,.face > .page{height:100%}
+.leaf{z-index:6;transform-style:preserve-3d;pointer-events:none}
+.leaf.R{transform-origin:left center;animation:flipNext .75s cubic-bezier(.45,.05,.3,1) both}
+.leaf.L{transform-origin:right center;animation:flipPrev .75s cubic-bezier(.45,.05,.3,1) both}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.face.back{transform:rotateY(180deg)}
+.face.blank{background:var(--paper) url(images/page-paper.jpg) center/cover;border-radius:5px;box-shadow:inset 0 0 0 1px rgba(90,60,20,.18)}
+.face::after{content:"";position:absolute;inset:0;pointer-events:none;background:#3a2a12;opacity:0;animation:shade .75s ease both}
+@keyframes flipNext{from{transform:rotateY(0)}to{transform:rotateY(-180deg)}}
+@keyframes flipPrev{from{transform:rotateY(0)}to{transform:rotateY(180deg)}}
+@keyframes shade{50%{opacity:.22}}
+.page.hush > *{opacity:0}
+/* story stickers: our own drawings */
+.story-st{float:right;display:block;width:100px;margin:2px 0 6px 12px;filter:drop-shadow(2px 3px 3px rgba(0,0,0,.22));transform:rotate(var(--rot,6deg));transition:scale .22s cubic-bezier(.3,1.6,.5,1)}
+.story-st:hover{scale:1.1}
+.story-st img{display:block;width:100%}
+.story-st.anim{position:relative}
+.story-st.anim img + img{position:absolute;left:0;top:0;animation:gifFrame 1.1s steps(1) infinite}
+@keyframes gifFrame{0%{opacity:0}50%{opacity:1}}
+.story-st.layered{position:relative}
+.story-st .twinkle{position:absolute;left:0;top:0;animation:twinkle 3.2s ease-in-out infinite}
+@keyframes twinkle{0%,100%{opacity:0}35%,65%{opacity:1}}
+.note .story-st{float:none;position:absolute;top:-38px;right:-18px;width:88px;margin:0;z-index:3}
+.note .story-st.layered{width:124px;top:auto;bottom:-44px;right:-26px}
+/* room above every clipped note, below any photo floating next to it, so the clip never sits on a picture */
+.note-gap{clear:both;height:58px}
+.note:has(.story-st.layered){margin-bottom:52px}
+/* the curling page */
+.curl{position:absolute;inset:0;z-index:6;pointer-events:none}
+.curl .page{box-shadow:none !important;overflow:hidden !important;will-change:transform;backface-visibility:hidden}
+.curl-clip{position:absolute;left:0;top:0;overflow:hidden;transform-origin:0 0;will-change:transform}
+.curl-pagebox{overflow:hidden}
+.blank-sheet{background-color:var(--paper);background-image:url(images/page-paper.jpg);background-size:100% auto}
+.curl-band{position:absolute;left:0;top:0;transform-origin:0 0;will-change:transform,opacity}
+.shade-flap{background:linear-gradient(90deg,rgba(70,45,10,.30) 0,rgba(255,255,255,.22) 26px,rgba(70,45,10,.10) 110px,rgba(70,45,10,0) 240px)}
+.shade-front{background:linear-gradient(90deg,rgba(70,45,10,.22) 0,rgba(70,45,10,0) 46px)}
+.shadow-under{background:linear-gradient(90deg,rgba(30,20,5,.38) 0,rgba(30,20,5,.12) 26px,rgba(30,20,5,0) 80px)}
+.page.fade-in-text > *{transition:opacity .7s ease}
+
+/* the cover that opens first */
+.front-cover{position:absolute;z-index:8;top:0;left:50%;width:50%;height:100%;transform-origin:left center;transform-style:preserve-3d;pointer-events:none;
+  animation:coverOpen .85s cubic-bezier(.5,.05,.3,1) .35s both}
+@keyframes coverOpen{from{transform:rotateY(0)}to{transform:rotateY(-180deg)}}
+.front-cover .face{background:var(--tex) center/cover,var(--cover);background-blend-mode:overlay;border:2.5px solid color-mix(in srgb,var(--cover) 58%,#000)}
+.front-cover .face.front{border-radius:3px 12px 12px 3px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;text-align:center;padding:20px;
+  background:linear-gradient(90deg,rgba(0,0,0,.2),transparent 18px,rgba(255,255,255,.18) 22px,transparent 30px),var(--tex) center/cover,var(--cover);background-blend-mode:normal,overlay}
+.front-cover .face.front::before{content:"";position:absolute;inset:16px 16px 16px 34px;border:2.5px dashed rgba(43,33,24,.45);border-radius:8px}
+.front-cover .face.back{border-radius:12px 3px 3px 12px;padding:11px 0 11px 17px;border-right:0}
+.cv-small{font-family:var(--note-font);font-size:26px;font-weight:700;margin:0}
+.cv-big{font-family:var(--fancy-font);font-size:clamp(48px,9vw,92px);line-height:1.15;margin:0}
+.cv-stick{width:min(110px,26%)}
+.open-book.opening{animation:slideOpen .85s cubic-bezier(.5,.05,.3,1) .35s both}
+@keyframes slideOpen{from{transform:translateX(-25%)}to{transform:none}}
+.open-book.opening .cover-board{clip-path:inset(-40px -40px -40px 50%)}
+.open-book.opening .tabs{opacity:0}
+.leaf.flutter1{animation-name:flipNext,under;animation-duration:.7s;animation-delay:1.1s;z-index:7}
+.leaf.flutter2{animation-duration:.7s;animation-delay:1.3s}
+@keyframes under{0%,49%{z-index:7}50%,100%{z-index:5}}
+.leaf.flutter1 .face::after{animation-duration:.7s;animation-delay:1.1s}
+.leaf.flutter2 .face::after{animation-duration:.7s;animation-delay:1.3s}
+
+.book-nav{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:16px;font-family:var(--note-font);font-size:19px;line-height:1.1;text-align:center;transition:opacity .3s}
+.book-nav .btn{white-space:nowrap;flex:none}
+.book-nav .hint-m{display:none}
+.book-nav .hint-d,.book-nav .hint-m{background:rgba(255,253,246,.85);border-radius:10px;padding:2px 12px}
+.open-book.opening .book-nav{opacity:0}
+
+/* ---- what is printed on a page ---- */
+.run-head{display:flex;justify-content:space-between;gap:10px;margin:0 0 14px;padding-bottom:5px;border-bottom:1.5px solid rgba(43,33,24,.3);font-family:var(--deco-font);font-size:16px;font-weight:600;opacity:.7}
+.chapter{font-family:var(--fancy-font);font-size:44px;line-height:1.3;margin:0 0 4px;padding-right:66px;display:flex;align-items:center;gap:10px}
+.chapter img{width:44px}
+.story-title{font-family:var(--title-font);font-weight:400;font-size:30px;line-height:1.1;margin:0 0 10px;padding-right:66px}
+.page-sticker{position:absolute;top:58px;right:16px;width:54px;transform:rotate(var(--rot,8deg));filter:drop-shadow(2px 3px 2px rgba(0,0,0,.18));pointer-events:none;z-index:2}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.tag{font-family:var(--note-font);font-size:19px;line-height:1.3;border:2px solid var(--line-white);border-radius:14px;padding:0 12px;background:#fff}
+.audio{display:flex;align-items:center;gap:10px;border:2px solid var(--ink);border-radius:20px;padding:4px 12px 4px 4px;margin-bottom:14px;background:#fff}
+.audio .play{width:30px;height:30px;border-radius:50%;border:2px solid var(--ink);background:var(--sticky);cursor:not-allowed;font-size:12px;flex:none;padding:0}
+.audio .wave{flex:1;height:18px;background:repeating-linear-gradient(90deg,var(--ink) 0 2px,transparent 2px 6px);-webkit-mask:radial-gradient(ellipse 60% 100%,#000 40%,rgba(0,0,0,.35) 75%);mask:radial-gradient(ellipse 60% 100%,#000 40%,rgba(0,0,0,.35) 75%);opacity:.6}
+.audio small{font-family:var(--note-font);font-size:15px;white-space:nowrap}
+.audio .wave{position:relative}
+.audio .wave i{position:absolute;inset:0;width:var(--p,0%);background:repeating-linear-gradient(90deg,#d6336c 0 2px,transparent 2px 6px)}
+.audio.has .play{cursor:pointer}
+.audio.has .wave{opacity:.85;cursor:pointer}
+.audio.has small{font-size:17px;min-width:74px;text-align:right}
+.story-text{margin:0 0 10px;text-align:left;hyphens:auto}
+.intro .lead{display:block;font-family:var(--fancy-font);font-size:28px;line-height:1.35;margin-bottom:2px}
+.sec{font-family:var(--title-font);font-weight:400;font-size:23px;margin:14px 0 2px;line-height:1.1}
+.sec::before{content:"✿ ";color:#e48aa6}
+.folio{clear:both;text-align:center;font-family:var(--deco-font);font-size:17px;opacity:.65;margin:18px 0 0}
+.folio::before,.folio::after{content:" ~ "}
+
+/* photo inside a drawn camera */
+.frame{float:right;position:relative;margin:2px 0 8px 14px;width:200px;cursor:zoom-in;transform:rotate(var(--rot,2deg));transition:transform .2s}
+.frame:hover{transform:rotate(0) scale(1.04)}
+.frame img.fr{position:relative;display:block;width:100%;z-index:1;pointer-events:none}
+.frame .screen{position:absolute;left:var(--l);top:var(--t);width:var(--w);height:var(--h);background:var(--ph,#cfd8e6);overflow:hidden;border-radius:6%;
+  display:flex;align-items:center;justify-content:center;text-align:center;font-family:var(--note-font);font-size:15px;line-height:1.1;color:#4a4a4a;padding:4px}
+.frame .screen img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 24%}
+
+/* little TV next to the films/TV section */
+.tv{float:left;position:relative;width:118px;margin:8px 14px 4px 0;transform:rotate(-3deg)}
+.tv img{position:relative;display:block;width:100%;z-index:1}
+.tv .screen{position:absolute;left:5%;top:34%;width:70%;height:54%;border-radius:18%;
+  background:repeating-linear-gradient(0deg,rgba(255,255,255,.08) 0 2px,transparent 2px 4px),radial-gradient(#7f9a86,#2f3d33);
+  color:#f6f3d0;display:flex;align-items:center;justify-content:center;font-family:var(--title-font);font-size:15px;text-align:center;line-height:1;padding:6px}
+
+/* the memorable story: a slip of paper under a clip */
+.note{clear:both;position:relative;margin:0 6px 26px;padding:24px 18px 14px;transform:rotate(var(--rot,-1deg))}
+.note::after{content:"";position:absolute;inset:0;z-index:-1;background:url(images/crumple-faint.jpg) center/cover,#fffdf6;background-blend-mode:multiply;border:2px solid var(--line-paper);border-radius:4px;box-shadow:3px 4px 0 rgba(43,33,24,.14)}
+.note::before{content:"";position:absolute;inset:8px -9px -9px 8px;z-index:-2;border:2px solid color-mix(in srgb,var(--g,#f0b3b3) 62%,#000);border-radius:4px;transform:rotate(2deg);
+  background:#fff repeating-conic-gradient(var(--g,#f0b3b3) 0 25%,#fff 0 50%) 0 0/22px 22px}
+.note .clip{position:absolute;top:-44px;left:50%;width:80px;margin-left:-40px;filter:drop-shadow(2px 3px 2px rgba(0,0,0,.22))}
+.note .clip.binder{width:54px;margin-left:-27px;top:-36px;left:22%}
+.note h3{font-family:var(--title-font);font-weight:400;font-size:24px;line-height:1.1;margin:0 0 4px}
+.note p{margin:0;font-size:15px;line-height:1.5}
+
+/* favourite food: a card that flips */
+.story-end{clear:both;display:flex;align-items:center;justify-content:center;gap:14px;margin-top:14px}
+.story-end .sticker{width:76px;transform:rotate(var(--rot,-8deg));filter:drop-shadow(2px 3px 2px rgba(0,0,0,.18))}
+.postcard{perspective:900px;width:min(230px,70%);height:124px;cursor:pointer;background:none;border:0;padding:0;display:block}
+.postcard-inner{position:relative;display:block;width:100%;height:100%;transition:transform .6s;transform-style:preserve-3d}
+.postcard.flipped .postcard-inner{transform:rotateY(180deg)}
+.pc-face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:var(--front,url(images/card-kraft-1.jpg)) center/cover;border:2px solid #9a7650;border-radius:10px;
+  outline:2px dashed rgba(43,33,24,.4);outline-offset:-9px;display:flex;flex-direction:column;justify-content:center;align-items:center;font-family:var(--note-font);font-size:22px;line-height:1.1;padding:14px;box-shadow:3px 4px 0 rgba(43,33,24,.14)}
+.pc-face small{font-size:15px;opacity:.7}
+.pc-back{transform:rotateY(180deg);font-size:21px;font-weight:700;border-color:var(--line-paper);background:var(--back,url(images/card-watercolor.jpg)) center/cover}
+/* food photos next to the answer (add  imgs:["images/food-name.jpg"]  to fav – one or two pictures) */
+.postcard.has-photo{width:min(310px,80%);height:140px}
+.postcard.has-photo .pc-back{flex-direction:row;gap:12px;text-align:left;font-size:18px;line-height:1.1;padding:12px 12px 12px 14px}
+.pc-back .foods{position:relative;flex:none;width:108px;height:108px}
+.pc-back .foods img{cursor:zoom-in;position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border:3px solid #fff;outline:1.5px solid #b3a281;border-radius:10px;transform:rotate(-4deg);background:#eee;box-shadow:2px 3px 0 rgba(43,33,24,.18)}
+.pc-back .foods.two img{width:72%;height:72%;inset:auto}
+.pc-back .foods.two img:nth-child(1){left:0;top:0;transform:rotate(-6deg)}
+.pc-back .foods.two img:nth-child(2){right:0;bottom:0;transform:rotate(5deg)}
+.empty-page{min-height:70%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;font-family:var(--note-font);font-size:26px;line-height:1.2;gap:16px}
+.empty-page img{width:110px}
+.btn{font-family:var(--note-font);font-size:22px;font-weight:700;background:var(--sticky);border:2.5px solid #c9a640;border-radius:10px;padding:4px 18px;cursor:pointer;box-shadow:3px 3px 0 #c9a640;transition:transform .1s}
+.btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 #c9a640}
+.btn:disabled{opacity:.4;cursor:default}
+.btn.ghost{background:#fff;border-color:var(--line-white);box-shadow:3px 3px 0 var(--line-white)}
+
+/* ============ LIGHTBOX (click to enlarge a picture) ============ */
+.lightbox{position:fixed;inset:0;z-index:20;display:none;align-items:center;justify-content:center;background:rgba(43,33,24,.5);cursor:zoom-out}
+.lightbox.open{display:flex}
+.lightbox .frame{float:none;margin:0;width:min(620px,90vw);cursor:zoom-out;animation:pop .3s ease}
+.lightbox .frame .screen{font-size:24px}
+.big-photo{margin:0;padding:12px 12px 6px;background:#fffdf6;border:2.5px solid var(--line-paper);border-radius:4px;box-shadow:6px 8px 0 rgba(0,0,0,.3);animation:pop .3s ease;transform:rotate(-1.5deg)}
+.big-photo img{display:block;max-width:min(560px,82vw);max-height:74vh;border:1.5px solid var(--line-paper)}
+.big-photo figcaption{font-family:var(--note-font);font-size:22px;text-align:center;padding-top:4px}
+
+/* ============ MEMORY JAR ============ */
+.jar-view{display:flex;align-items:center;justify-content:center;gap:clamp(16px,5vw,70px);flex-wrap:wrap;text-align:center}
+.jar-big{width:min(250px,48vw);filter:drop-shadow(0 10px 10px rgba(0,0,0,.28))}
+.jar-big.shake{animation:shake .5s ease}
+@keyframes shake{20%{transform:rotate(-6deg)}50%{transform:rotate(5deg) translateY(-6px)}80%{transform:rotate(-3deg)}}
+.jar-side h2{font-family:var(--fancy-font);font-weight:400;font-size:40px;margin:0;line-height:1.2;display:inline-block;background:#fffdf6;border:2px solid var(--line-paper);padding:0 18px;transform:rotate(-1.5deg)}
+.jar-side > p{font-family:var(--note-font);font-size:23px;margin:8px 0 12px}
+.board{position:relative;width:min(300px,84vw);min-height:300px;margin:44px auto 16px;padding:34px 20px 22px;background:url(images/crumple-1.jpg) center/cover,#fffdf6;background-blend-mode:multiply;border:2px solid #ddd2bd;border-radius:8px;display:flex;align-items:center;justify-content:center;box-shadow:5px 7px 0 rgba(43,33,24,.2)}
+.board > .clip{position:absolute;top:-52px;left:50%;width:100px;margin-left:-50px;filter:drop-shadow(2px 3px 2px rgba(0,0,0,.25))}
+.board .empty-note{font-family:var(--note-font);font-size:24px;line-height:1.2;opacity:.75}
+.sticky{--edge:color-mix(in srgb,var(--c,var(--sticky)) 60%,#000);width:100%;min-height:210px;padding:22px 20px 56px;text-align:left;font-family:var(--note-font);font-size:24px;line-height:1.2;position:relative;isolation:isolate;transform:rotate(-2deg);
+  /* a thin ink line that follows the torn edge, then a soft shadow */
+  filter:drop-shadow(1.3px 0 0 var(--edge)) drop-shadow(-1.3px 0 0 var(--edge)) drop-shadow(0 1.3px 0 var(--edge)) drop-shadow(0 -1.3px 0 var(--edge)) drop-shadow(4px 5px 0 rgba(43,33,24,.16))}
+/* the paper itself, with ragged torn edges (the shape is made fresh for every note) */
+.sticky::before{content:"";position:absolute;inset:0;z-index:-1;background:url(images/crumple-3.jpg) center/cover,var(--c,var(--sticky));background-blend-mode:multiply;clip-path:var(--tear,none)}
+.sticky .who{font-weight:700;font-size:27px;display:block;margin-bottom:6px}
+.sticky.unfold{animation:unfold .55s cubic-bezier(.3,1.4,.5,1)}
+@keyframes unfold{0%{transform:rotate(-14deg) scale(.15,.05);opacity:0}60%{transform:rotate(-2deg) scale(1,.6)}100%{transform:rotate(-2deg)}}
+.sticky .smile{position:absolute;right:10px;bottom:6px;width:56px;transform:rotate(8deg)}
+
+/* ============ SUBMIT BOOK (step by step) ============ */
+.steps{list-style:none;padding:0;margin:16px 0 0;font-family:var(--note-font);font-size:23px;line-height:1.35}
+.steps li{padding:1px 0 1px 30px;position:relative;opacity:.55}
+.steps li::before{content:"";position:absolute;left:4px;top:9px;width:14px;height:14px;border:2px solid #c9bda5;border-radius:3px;background:#fff}
+.steps li.done{opacity:.8}.steps li.done::before{background:#a8987a}
+.steps li.current{opacity:1;font-weight:700}.steps li.current::before{background:var(--sticky)}
+.form-title{font-family:var(--fancy-font);font-weight:400;font-size:32px;line-height:1.25;margin:0}
+.q{font-family:var(--title-font);font-size:27px;line-height:1.15;margin:0 0 4px}
+.q-small{font-family:var(--note-font);font-size:19px;line-height:1.2;opacity:.8;margin:0 0 10px}
+.field{display:block;margin-bottom:12px;font-family:var(--note-font);font-size:20px;line-height:1.25}
+.field input,.field textarea{display:block;width:100%;margin-top:2px;font-family:var(--body-font);font-size:16px;border:2px solid #c9bda5;border-radius:8px;padding:8px 10px;background:#fff}
+.field textarea{min-height:150px;resize:vertical}
+.uploads{display:flex;gap:10px;flex-wrap:wrap;margin:4px 0 16px}
+.upload{font-family:var(--note-font);font-size:19px;border:2px dashed #c9bda5;border-radius:8px;padding:2px 12px;cursor:pointer;background:#fff}
+.upload input{display:none}
+.form-nav{display:flex;justify-content:space-between;gap:10px;margin-top:8px}
+.m-only{display:none}
+.form-deco{display:block;width:120px;margin:22px auto 0;transform:rotate(-6deg)}
+
+/* ============ PHONES: one page at a time ============ */
+@media (max-width:760px){
+  .overlay{padding:58px 10px 12px;align-items:flex-start}
+  .back-hint{display:none}
+  .stage{width:100%}
+  .open-book{width:100%}
+  .book-body{height:auto;perspective:1800px}
+  .tabs{position:static;justify-content:center;gap:5px;margin-bottom:-3px}
+  .tab{flex:1;max-width:56px;width:auto;height:48px;font-size:15px;padding-top:calc(var(--pt,12px) * .7);transform:none}
+  .tab:hover{transform:none}
+  .tab.active{transform:translateY(-6px)}
+  .cover-board{height:calc(100vh - 176px);height:calc(100dvh - 176px);padding:8px 10px 8px 14px}
+  .cover-board::after{left:14px;margin-left:-4px;width:14px;background:linear-gradient(90deg,rgba(0,0,0,.2),transparent)}
+  .form-view .cover-board{height:calc(100dvh - 90px)}
+  .spread{grid-template-columns:1fr}
+  .book-view .spread > .page.right,.form-view .spread > .page.left{display:none}
+  .page{padding:20px 20px 18px 24px;border-radius:3px 5px 5px 3px !important;
+    background-image:linear-gradient(90deg,rgba(90,60,20,.17),transparent 9%),url(images/page-paper.jpg) !important;box-shadow:3px 0 0 var(--paper-edge),5px 0 0 #cfc4a5 !important}
+  .mask,.leaf{width:100%;left:0 !important}
+  .leaf.R,.leaf.L{transform-origin:left center}
+  .leaf.R{animation-name:flipNextM}
+  .leaf.L{animation-name:flipPrevM}
+  @keyframes flipNextM{from{transform:rotateY(0)}80%{opacity:1}to{transform:rotateY(-150deg);opacity:0}}
+  @keyframes flipPrevM{from{transform:rotateY(-150deg);opacity:0}20%{opacity:1}to{transform:rotateY(0)}}
+  .front-cover{left:0;width:100%;animation-name:coverOpenM}
+  @keyframes coverOpenM{from{transform:rotateY(0)}80%{opacity:1}to{transform:rotateY(-150deg);opacity:0}}
+  .front-cover .face.front{border-radius:3px 12px 12px 3px}
+  .open-book.opening{animation:none}
+  .open-book.opening .cover-board{clip-path:none}
+  .book-nav{margin-top:12px;font-size:17px;gap:8px}
+  .book-nav .btn{font-size:20px;padding:4px 14px}
+  .book-nav .hint-d{display:none}.book-nav .hint-m{display:inline}
+  .jar-big{width:min(210px,54vw)}
+  .board{margin-top:40px}
+  .chapter{font-size:36px}
+  .story-st{width:78px}
+  .note .story-st{width:70px;top:-30px;right:-12px}
+  .note .story-st.layered{width:96px;top:auto;bottom:-36px;right:-16px}
+  .page-sticker{top:50px;right:12px;width:48px}
+  .story-title{font-size:27px}
+  .frame{width:150px}
+  .tv{width:104px}.tv .screen{font-size:13px}
+  .postcard.has-photo{width:auto;flex:1;height:128px}
+  .postcard.has-photo .pc-back{font-size:17px;gap:10px;padding:10px}
+  .pc-back .foods{width:92px;height:92px}
+  .story-end{gap:8px}
+  .story-end .sticker{width:56px}
+  .m-only{display:block}
+  .form-title{font-size:26px}
+  .board{min-height:240px}
+  .jar-side h2{font-size:32px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<!-- ================= HOME: THE BOOKSHELF ================= -->
+<main class="home" id="home">
+  <div class="title-card">
+    <img class="clip" src="images/clip-red.webp" alt="">
+    <p class="site-name">Childhood Memories</p>
+    <h1>Pick a book &amp; Read!</h1>
+    <p class="sub">Real childhood stories – how culture shaped our childhood</p>
+    <img class="bow" src="images/bow-blue.webp" alt="">
+  </div>
+
+  <div class="shelves">
+    <div class="row"><div class="books" id="booksA"></div><img class="shelf-img row-shelf" src="images/shelf.png" alt=""></div>
+    <div class="row"><div class="books" id="booksB"></div><img class="shelf-img row-shelf" src="images/shelf.png" alt=""></div>
+    <img class="shelf-img one-shelf" src="images/shelf.png" alt="">
+  </div>
+  <p class="hint">Each book is a decade. The jar is full of little memories.</p>
+</main>
+
+<!-- ================= OVERLAY (book / jar / form open here) ================= -->
+<div class="overlay" id="overlay" aria-modal="true" role="dialog">
+  <span class="back-hint">click the background to go back to the shelf</span>
+  <button class="close-btn" id="closeBtn" aria-label="Back to the shelf">✕</button>
+  <div class="stage" id="stage"></div>
+</div>
+
+<div class="lightbox" id="lightbox"></div>
+
+<script>
+/* =====================================================================
+   CONTENT – edit everything here.
+   ===================================================================== */
+/* The books on the shelf. w/h = size of the spine picture, c = colour of the book's cover. */
+const DECADES = {
+  "1960": { c:"#adbf68", w:102, h:229, tex:"herringbone" },
+  "1970": { c:"#6db5cf", w:50,  h:232, tex:"twill" },
+  "1980": { c:"#4fac90", w:48,  h:231, tex:"leather" },
+  "1990": { c:"#ab9cb1", w:74,  h:229, tex:"herringbone" },
+  "2000": { c:"#f3e183", w:45,  h:230, tex:"twill" },
+  "2010": { c:"#a1e7c9", w:46,  h:229, tex:"leather" },
+};
+/* bookmarks on top of the open book: each one is a different paper shape (images/tab-1960.png …);
+   TAB_TEXT_TOP moves the year down where the shape needs it (the tag's hole, the arch tops) */
+const TAB_TEXT_TOP = { "1960":22, "1970":13, "1980":12, "1990":25, "2000":15, "2010":20 };
+const SUBMIT_BOOK = { c:"#79b387", w:94, h:229, tex:"twill" };   /* tex = cover material: twill, herringbone or leather */
+const JAR = { w:129, h:216 };
+
+/* Stories from the team's interviews on the blog (shortened retellings).
+   Sorted by the decade the person was a CHILD in, not the year they were born.
+   Photos: replace {cap:"..."} with {cap:"...", img:"images/raisa.jpg"}
+   at:"With friends" puts a photo next to that section; pos:"50% 10%" moves what the camera shows. */
+const STORIES = {
+  "1960": [
+    { name:"Raisa", country:"Latvia", born:1963, title:"Potatoes by the bathhouse",
+      intro:"Raisa grew up in Latvia. Her family only got electricity and a TV when she was eight – before that, everyone gathered around the radio to listen to stories.",
+      sections:[
+        ["Memorable story","She and her brother once lit a campfire next to the wooden banya (bathhouse) to cook potatoes – and nearly set the bathhouse on fire!"],
+        ["Traditions","At Christmas the family cooked meat jelly and baked homemade sausage, and the children went carolling (koliadky) for sweets."],
+        ["Life at home","As the youngest, her job was washing the jam jars. Every year the family made jam, pickled cabbage and cucumbers and baked huge loaves. Her favourite spot was on top of the warm pechka stove."],
+        ["Books, films & music","She loved reading, especially war books, and later watched war films on TV. People danced to folk records – a song about a black cat counted as modern! At 16, platform sandals, knee-high boots and bell sleeves were in fashion."],
+        ["Playing with friends","Football, skipping rope, skiing, skating and sledging – friends even used their backpacks as sleds on the hill behind the school."],
+      ],
+      photos:[], fav:{label:"My favourite food", value:"Rye grain porridge in sugar water", imgs:["images/food-rye-porridge.jpg"]} },
+  ],
+  "1970": [
+    { name:"Vitalii", country:"Bulgaria", age:53, title:"The motorcycle club",
+      intro:"Vitalii is Bessarabian Bulgarian and grew up during the Soviet period.",
+      sections:[
+        ["Memorable story","At the House of Pioneers he joined the motorcycle club. The children repaired 50cc mopeds and, after months of practice, competed against teams from Odesa and other towns. It started his lifelong interest in technology."],
+        ["Traditions","At Maslenitsa every family lit a bonfire outside the house and jumped over it to keep away illness and evil spirits. Then everyone ate, danced the horo circle dance and listened to traditional music."],
+        ["At school","Classes competed to harvest the most grapes, aubergines and onions – the winners got trips to sanatoriums or excursions."],
+        ["Films & cartoons","Indian films were hugely popular – audiences left the cinema in tears, and Mithun Chakraborty was everyone's favourite actor. Soviet cartoons like Nu, Pogodi! and Winnie-the-Pooh felt kind and sincere."],
+        ["With friends","As teenagers, the whole generation met at weekend discos in the local House of Culture."],
+      ],
+      photos:[{cap:"Vitalii's childhood photo", img:"images/vitalii-1.jpg"}, {cap:"Vitalii's childhood photo", img:"images/vitalii-2.jpg"}], fav:{label:"My favourite food", value:"Milina – a New Year pastry with paper wishes baked inside", imgs:["images/food-milina.jpg","images/food-milina-2.jpg"]} },
+  ],
+  "1980": [
+    { name:"Aksana", country:"Latvia", born:1981, title:"Six kilometres through the snow",
+      intro:"Aksana grew up in Latvia in a Latvian-Russian family.",
+      sections:[
+        ["Memorable story","At 14, a snowstorm stopped the buses before an important test – so she and a few classmates walked about 6 km to school through snow up to their waists."],
+        ["Traditions","At midnight on New Year's Eve you drop a grape into your champagne and make a wish. Easter followed the Orthodox calendar, with decorated eggs, egg-knocking contests and special bread."],
+        ["Culture","Līgo, the Latvian midsummer festival: flower wreaths and jumping over bonfires with friends. And the 'last bell' – at primary graduation girls wore a uniform that matched their very first school day."],
+        ["Films & TV","Her favourite film was Children of Captain Grant. Every weekday evening there was Goodnight Children, a bedtime puppet show, and on Sundays Guests in a Story showed old fairy-tale films."],
+        ["Playing with friends","The elastic band game: two friends hold a big elastic with their legs while a third jumps in and out, changing moves every count of ten. Girls also sewed their own clothes, and boys did woodwork."],
+      ],
+      photos:[{cap:"Aksana's childhood photo", img:"images/oksana-1.jpg", pos:"50% 22%"}], fav:{label:"My favourite food", value:"Kartoshka – a 'potato' cake made with cocoa and condensed milk", imgs:["images/food-kartoshka.jpg"]} },
+  ],
+  "1990": [],
+  "2000": [
+    { name:"Olena", country:"Ukraine", age:25, title:"Wreaths on the water",
+      intro:"Olena grew up in Ukraine and loved drawing, painting and swimming.",
+      sections:[
+        ["Memorable story","Ivan Kupala, the summer festival: girls floated flower wreaths on the water and boys jumped over bonfires."],
+        ["Culture","At school she embroidered a traditional vyshyvanka shirt, with her grandmother teaching her. She learned that the colours mean different things in different regions."],
+        ["Traditions","New Year, Christmas, birthdays and Easter – with paska bread and dyed eggs blessed at church. Around the Old New Year she went carolling with friends and got sweets."],
+        ["TV & music","Faina Ukraina, a Ukrainian comedy show she watched with her family. Ukrainian bands, ballet and traditional dance were popular too."],
+        ["With friends","Cooking together, going to performances, and the school theatre club, which staged Ukrainian literature like Eneida."],
+      ],
+      photos:[{cap:"Olena's childhood photo", img:"images/olena-1.jpg"}, {cap:"Olena's childhood photo", img:"images/olena-2.jpg", pos:"62% 40%"}], fav:{label:"My favourite food", value:"Borshch and oladky – little pancakes from Grandma", imgs:["images/food-borscht.jpg","images/food-oladky.jpg"]} },
+    { name:"Yuliya", country:"Ukraine", age:24, title:"Bike trips to the flea market",
+      intro:"Yuliya was a very active child: dance, singing, swimming, rollerblading and lots of sport, which her dad taught her.",
+      sections:[
+        ["Memorable story","Family bike trips to flea markets, where she made up stories about the old objects – and loved speeding downhill on the way."],
+        ["Culture","Summers in the countryside, spent almost entirely outdoors with her parents."],
+        ["Traditions","New Year, Christmas, birthdays and Christian holidays like Trinity Sunday."],
+        ["TV","No internet – just TV: America's Next Top Model, Wife Swap, The Voice and The X Factor."],
+        ["With friends","Everyone collected stickers, cards, bottle caps and tokens. She kept a sticker notebook and swapped with friends – some collections are still at her grandmother's village house. Games went from playing doctors and house, to kung fu 'shadow fights', to climbing trees."],
+      ],
+      photos:[{cap:"Yuliya's childhood photo", img:"images/yuliya-1.jpg"}, {cap:"Yuliya's childhood photo", img:"images/yuliya-2.jpg"}], fav:{label:"My favourite food", value:"Porridge with milk (she was a fussy eater!)", imgs:["images/food-milk-porridge.jpg"]} },
+    { name:"Sofiya", country:"Ukraine / Ireland", born:2005, title:"Sunday school plays",
+      intro:"Sofiya is Ukrainian but grew up in Ireland, in Bandon near Cork.",
+      sections:[
+        ["Memorable story","Going to Russian Sunday school in Ireland – rehearsing lines and performing in costume in plays for the younger kids."],
+        ["Traditions","The family travelled from Bandon to Cork to celebrate Orthodox Christmas at church."],
+        ["Toys","Monster High and Barbie dolls, a Barbie flip phone and a red Wii she played with friends."],
+        ["TV","Disney Channel and Cartoon Network dubbed in Russian or Ukrainian – and sometimes Russian cartoons and films her mum put on."],
+        ["With friends","Tip the can, climbing ditches near home, making 'potions' and hide and seek – mostly the games her Irish friends played."],
+      ],
+      photos:[], fav:{label:"My favourite food", value:"Pelmeni and vareniki with jam or berries", imgs:["images/food-pelmeni.jpg","images/food-varenyky.jpg"]} },
+    { name:"Anastasija", country:"Latvia", born:2005, title:"Summer with 20 relatives",
+      intro:"Anastasija grew up in Latvia, playing dolls with her sister.",
+      sections:[
+        ["Memorable story","Big summer family gatherings of 20+ people: camping, barbecues, swimming, paddle boats, jumping off piers and marshmallows by the bonfire."],
+        ["Traditions","Easter meant egg-knocking contests and egg hunts with her siblings. New Year was bigger than Christmas, with presents on New Year's night. The family also marks 9 May to remember the soldiers."],
+        ["Toys & TV","Lego, Barbie, Monster High, Nintendo and Wii. Cartoon Network and Nickelodeon, plus old Russian cartoons like Nu, Pogodi! and Cheburashka."],
+        ["Music","At home they listened to Bianka, Katy Perry, Taylor Swift and Britney Spears."],
+        ["With friends","Tip the can and catch in the schoolyard, and role-play games of mothers and daughters."],
+      ],
+      photos:[{cap:"Anastasija's childhood photo", img:"images/anastasija-1.jpg", pos:"60% 40%"}], fav:{label:"My favourite food", value:"Borscht, shashlik and pancakes with minced meat", imgs:["images/food-borscht.jpg","images/food-shashlik.jpg"]} },
+  ],
+  "2010": [
+    { name:"Vitalina", country:"Ukraine (Odesa)", age:16, title:"Ivana Kupala with my family",
+      intro:"Vitalina grew up in Odesa, Ukraine.",
+      sections:[
+        ["Memorable story","At about 10 she celebrated Ivana Kupala with her family: flower wreaths, Ukrainian songs and people jumping over bonfires. It made her feel part of Ukrainian culture."],
+        ["Traditions","Christmas, Easter and Independence Day with relatives, cooking traditional food together."],
+        ["Culture","Wearing a vyshyvanka to school celebrations and special events made her proud of her heritage."],
+        ["Cartoons & trends","Ukrainian cartoons and kids' TV, and her favourites Tangled and Cinderella. Making videos on Likee, slime and other stress toys."],
+        ["With friends","Bike rides, games and, of course, walks by the sea and days on the beach in Odesa."],
+      ],
+      photos:[{cap:"Vitalina's childhood photo", img:"images/vitalina-1.jpg"}, {cap:"Vitalina's childhood photo", img:"images/vitalina-2.jpg"}], fav:{label:"My favourite food", value:"Borscht and homemade varenyky with potato", imgs:["images/food-borscht.jpg","images/food-varenyky.jpg"]} },
+  ],
+};
+
+/* Short memories for the Memory Jar (interests & hobbies) */
+const JAR_NOTES = [
+  { who:"Yuliya, Ukraine", text:"I kept a sticker notebook and swapped stickers with my friends." },
+  { who:"Raisa, Latvia", text:"I loved reading – especially war books." },
+  { who:"Vitalii, Bulgaria", text:"I repaired 50cc mopeds in the motorcycle club." },
+  { who:"Sofiya, Ireland", text:"I collected Monster High and Barbie dolls." },
+  { who:"Olena, Ukraine", text:"I loved drawing with pencils and paints." },
+  { who:"Aksana, Latvia", text:"We played the elastic band game for hours." },
+  { who:"Anastasija, Latvia", text:"Lego, Nintendo and Wii with my sister!" },
+  { who:"Vitalina, Odesa", text:"I made videos on Likee and loved slime." },
+  { who:"Raisa, Latvia", text:"We used our backpacks as sleds down the hill behind school." },
+  { who:"Olena, Ukraine", text:"I acted in the school theatre club." },
+  { who:"Yuliya, Ukraine", text:"Rollerblading, swimming and climbing trees." },
+  { who:"Vitalii, Bulgaria", text:"Weekend discos at the House of Culture." },
+];
+const NOTE_COLOURS = ["#fbe27a","#f7b6cf","#a9dcf2","#c9e79a","#ffc98a","#d9c2f0"];
+
+/* The interview questions for "Submit your own story" (step by step). */
+const QUESTIONS = [
+  { topic:"Traditions",          q:"Did you have any family or cultural traditions growing up?" },
+  { topic:"Culture",             q:"Is there an activity or object from your childhood that you associate with your culture?" },
+  { topic:"Food",                q:"What was your favourite dish as a child?" },
+  { topic:"Media",               q:"What media influenced your childhood?", hint:"movies, books, shows, music, cartoons…" },
+  { topic:"Pop Culture",         q:"What was popular when you were a child?", hint:"toys, trends, games, fashion…" },
+  { topic:"Friends & Play",      q:"What did you and your friends like to do together?" },
+  { topic:"Memorable Story",     q:"Tell us one memorable childhood experience connected to your culture." },
+];
+
+/* Pictures used as decorations (all in images/) */
+const STICKERS = ["star-smile","bow-pink","burst-blue","strawberry","flower-pink","star-yellow","tulip","burst-orange","bow-blue","apple","sparkles","burst-pink","tree","star-navy","burst-pink-s"].map(n => `images/${n}.webp`);
+const CLIPS = ["clip-red","clip-orange","clip-binder","clip-dots"];
+const GINGHAM = ["#f0b3b3","#f6cf9a","#f3bcd3","#a9c4ea","#b9dba0"];
+const CARD_FRONTS = ["card-kraft-1.jpg","card-kraft-3.jpg","card-kraft-2.jpg"];   /* favourite-food cards: kraft outside… */
+const CARD_BACKS = ["card-watercolor.jpg","card-terrazzo.jpg"];                     /* …light paper inside */
+/* cameras that frame the photos: picture + where its screen is (in %) */
+const FRAMES = [
+  { src:"images/cam-grey.webp", l:5.2, t:21.6, w:63.2, h:68.4 },
+  { src:"images/cam-dark.webp", l:5.9, t:17.8, w:65.4, h:62.8 },
+];
+
+/* =====================================================================
+   CODE – you normally don't need to change anything below.
+   ===================================================================== */
+const $ = s => document.querySelector(s);
+const overlay = $("#overlay"), stage = $("#stage"), lightbox = $("#lightbox");
+const decadeKeys = Object.keys(DECADES);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const isPhone = () => matchMedia("(max-width:760px)").matches;
+const calm = () => matchMedia("(prefers-reduced-motion:reduce)").matches;
+const perView = () => isPhone() ? 1 : 2;     // phones show one page at a time
+
+/* ---------- draw the shelf ---------- */
+const BALLS = 6;
+function jarHTML(big){
+  const balls = Array.from({length:BALLS}, (_,i) => {
+    const img = `<img src="images/ball-${i+1}.webp" alt="">`, rot = [-12,10,-5,14,-9,6,-15][i];
+    return big ? `<button class="ball" data-b="${i}" aria-label="Open a crumpled memory" style="--rot:${rot}deg">${img}</button>`
+               : `<span class="ball" style="--rot:${rot}deg">${img}</span>`;
+  }).join("");
+  return `<span class="jar-stack"><img class="base" src="images/jar-empty.png" alt=""><span class="balls">${balls}</span>
+    <img class="glass" src="images/jar-empty.png" alt=""><img class="label" src="images/jar-label.png" alt="Memory Jar"></span>`;
+}
+
+function drawShelf(){
+  const leaners = ["2000","2010"];
+  const bookBtn = d => `<button class="book${leaners.includes(d) ? " lean" + (d === leaners[0] ? " first-lean" : "") : ""}" data-decade="${d}" aria-label="Open the ${d}s book" style="--w:${DECADES[d].w};--h:${DECADES[d].h}"><img src="images/book-${d}.png" alt=""></button>`;
+  const submit = where => `<button class="book submit-b ${where}" aria-label="Submit your own story" style="--w:${SUBMIT_BOOK.w};--h:${SUBMIT_BOOK.h}"><img src="images/book-submit.png" alt=""></button>`;
+  /* computer: one shelf – 1960–1990, 2000 & 2010 leaning, the jar, then "Submit your own".
+     phone: two shelves – "Submit your own" moves up next to 1990 so both shelves fit */
+  $("#booksA").innerHTML = decadeKeys.slice(0, 4).map(bookBtn).join("") + submit("phone");
+  $("#booksB").innerHTML = decadeKeys.slice(4).map(bookBtn).join("") +
+    `<button class="jar-btn" id="jarBtn" aria-label="Open the Memory Jar" style="--w:${JAR.w};--h:${JAR.h}">${jarHTML(false)}</button>` + submit("desk");
+  document.querySelectorAll(".book[data-decade]").forEach(b => b.onclick = () => openBook(b.dataset.decade));
+  document.querySelectorAll(".submit-b").forEach(b => b.onclick = openSubmit);
+  $("#jarBtn").onclick = openJar;
+}
+
+/* ---------- overlay open / close ---------- */
+function openOverlay(html){
+  stage.innerHTML = html;
+  overlay.classList.add("open");
+  overlay.scrollTop = 0;
+  stage.style.animation = "none"; stage.offsetHeight; stage.style.animation = "";
+  document.body.style.overflow = "hidden";
+}
+function closeOverlay(){
+  stopAudio();
+  overlay.classList.remove("open");
+  stage.innerHTML = "";
+  document.body.style.overflow = "";
+  turning = false;
+}
+overlay.addEventListener("click", e => { if (e.target === overlay || e.target === stage) closeOverlay(); }); // click blurred background = back to shelf
+$("#closeBtn").onclick = closeOverlay;
+
+/* ---------- THE BOOK ---------- */
+let book = { decade:"1960", view:0 }, turning = false, shownPerView = 2;
+
+const viewsOf = d => Math.max(1, Math.ceil(STORIES[d].length / perView()));
+function neighbour(dir){
+  let { decade, view } = book, i = decadeKeys.indexOf(decade);
+  view += dir;
+  if (view < 0) { if (i === 0) return null; decade = decadeKeys[i-1]; view = viewsOf(decade)-1; }
+  else if (view >= viewsOf(decade)) { if (i === decadeKeys.length-1) return null; decade = decadeKeys[i+1]; view = 0; }
+  return { decade, view };
+}
+/* each story's position in the whole library (0, 1, 2 …) – used to vary decorations */
+const storyIndex = (decade, s) => decadeKeys.slice(0, decadeKeys.indexOf(decade)).reduce((n,d) => n + STORIES[d].length, 0) + STORIES[decade].indexOf(s);
+const pageNo = (decade, view, side) => 1 + side + perView() * (decadeKeys.slice(0, decadeKeys.indexOf(decade)).reduce((n,d) => n + viewsOf(d), 0) + view);
+const isMediaHeading = h => /tv|film|cartoon/i.test(h);
+const sticker = n => STICKERS[n % STICKERS.length];
+
+function frameHTML(p, i){
+  const f = FRAMES[i % FRAMES.length];
+  return `<figure class="frame" style="--rot:${i%2?-3:2}deg;--l:${f.l}%;--t:${f.t}%;--w:${f.w}%;--h:${f.h}%;--ph:${p.ph||'#cfd8e6'}">
+      <div class="screen">${p.img ? `<img src="${esc(p.img)}" alt="${esc(p.cap)}"${p.pos ? ` style="object-position:${esc(p.pos)}"` : ""}>` : esc(p.cap)}</div>
+      <img class="fr" src="${f.src}" alt="">
+    </figure>`;
+}
+const headHTML = decade => `<p class="run-head"><span>Childhood Memories</span><span>the ${decade}s</span></p>`;
+const chapterHTML = (decade, n) => `<p class="chapter">${decade}s <img src="${sticker(n + 10)}" alt=""></p>`;
+const folioHTML = n => `<p class="folio">${n}</p>`;
+
+/* our own drawn stickers, placed next to the part of the story they belong to.
+   anim:true = two drawings (name-1, name-2) that swap like a little gif;
+   twinkle = extra layers (here: groups of snowflakes) that slowly appear and disappear */
+const STORY_STICKERS = {
+  Raisa:      [{ img:"st-fire", anim:true, at:"Memorable story", alt:"campfire" }, { img:"st-jam", at:"Life at home", alt:"jar of jam" }],
+  Vitalii:    [{ img:"st-moto", at:"Memorable story", alt:"moped" }],
+  Aksana:     [{ img:"st-snow", twinkle:["st-snow-f1","st-snow-f2"], at:"Memorable story", alt:"snowdrift with falling snowflakes" }],
+  Olena:      [{ img:"st-wreath", at:"Memorable story", alt:"flower wreath with a candle" }],
+  Yuliya:     [{ img:"st-bike", at:"Memorable story", alt:"bicycle" }],
+  Sofiya:     [{ img:"st-phone", anim:true, at:"Toys", alt:"pink flip phone" }],
+  Anastasija: [{ img:"st-cube", at:"Toys & TV", alt:"puzzle cube" }],
+  Vitalina:   [{ img:"st-shells", at:"With friends", alt:"a blue and a yellow shell – the colours of Ukraine" }],
+};
+function storyStickerHTML(st, n){
+  let imgs = st.anim ? `<img src="images/${st.img}-1.webp" alt="${esc(st.alt||"")}"><img src="images/${st.img}-2.webp" alt="">`
+                     : `<img src="images/${st.img}.webp" alt="${esc(st.alt||"")}">`;
+  imgs += (st.twinkle || []).map((t, k) => `<img class="twinkle" src="images/${t}.webp" alt="" style="animation-delay:${-k * 1.6}s">`).join("");
+  return `<span class="story-st${st.anim ? " anim" : ""}${st.twinkle ? " layered" : ""}" style="--rot:${n % 2 ? -7 : 6}deg">${imgs}</span>`;
+}
+
+function storyHTML(s, decade, showChapter, folio){
+  const n = storyIndex(decade, s);
+  const first = s.photos[0] ? frameHTML(s.photos[0], n) : "";
+  const rest = s.photos.slice(1).map((p,i) => ({ p, html:frameHTML(p, n+i+1) }));
+  const more = rest.filter(r => !r.p.at).map(r => r.html).join("");
+  const photoAt = h => rest.filter(r => r.p.at === h).map(r => r.html).join("");
+  const own = h => (STORY_STICKERS[s.name] || []).filter(st => st.at === h).map((st, k) => storyStickerHTML(st, n + k)).join("");
+  const secs = (s.sections||[]).map(([h,t], i) => {
+    if (i === 0) {
+      const clip = CLIPS[n % CLIPS.length];
+      return `<div class="note-gap"></div><div class="note" style="--rot:${n%2?1:-1}deg;--g:${GINGHAM[n % GINGHAM.length]}"><img class="clip${clip==='clip-binder'?' binder':''}" src="images/${clip}.webp" alt="">${own(h)}<h3>${esc(h)}</h3><p>${esc(t)}</p></div>`;
+    }
+    const tv = isMediaHeading(h) ? `<div class="tv"><div class="screen">${esc(h)}</div><img src="images/tv.webp" alt=""></div>` : "";
+    return `${photoAt(h)}${tv}${own(h)}<h3 class="sec">${esc(h)}</h3><p class="story-text">${esc(t)}</p>`;
+  }).join("");
+  return `
+    ${headHTML(decade)}
+    <img class="page-sticker" src="${sticker(n*2)}" alt="" style="--rot:${n%2?-9:8}deg">
+    ${showChapter ? chapterHTML(decade, n) : ""}
+    <h2 class="story-title">${esc(s.name)}'s memory: ${esc(s.title)}</h2>
+    <div class="tags"><span class="tag">${esc(s.country)}</span><span class="tag">${s.born ? "born " + s.born : "age " + s.age}</span></div>
+    ${s.audio
+      ? `<div class="audio has" data-src="${esc(s.audio)}"><button class="play" aria-label="Play ${esc(s.name)}'s recording">▶</button><span class="wave"><i></i></span><small>listen</small></div>`
+      : ""}
+    ${first}
+    <p class="story-text intro"><span class="lead">${esc(s.intro.split(" ")[0])}</span>${esc(s.intro.split(" ").slice(1).join(" "))}</p>
+    ${secs}
+    ${more}
+    <div class="story-end">
+      ${s.fav ? `<button class="postcard${(s.fav.imgs||[]).length ? ' has-photo' : ''}" aria-label="Flip the card" style="--front:url(images/${CARD_FRONTS[n % CARD_FRONTS.length]});--back:url(images/${CARD_BACKS[n % CARD_BACKS.length]})">
+        <span class="postcard-inner">
+          <span class="pc-face">${esc(s.fav.label)}…<small>(tap to flip)</small></span>
+          <span class="pc-face pc-back">${(s.fav.imgs||[]).length ? `<span class="foods${s.fav.imgs.length > 1 ? ' two' : ''}">${s.fav.imgs.slice(0,2).map(u => `<img src="${esc(u)}" alt="${esc(s.fav.value)}">`).join("")}</span>` : ""}<span>${esc(s.fav.value)}</span></span>
+        </span></button>` : ""}
+      <img class="sticker" src="${sticker(n*2+1)}" alt="" style="--rot:${n%3?-8:7}deg">
+    </div>
+    ${folioHTML(folio)}`;
+}
+
+function emptyHTML(decade, text, n, folio, showChapter){
+  return `${headHTML(decade)}${showChapter ? chapterHTML(decade, n) : ""}
+    <div class="empty-page"><img src="${sticker(n + 3)}" alt=""><span>${text}</span><button class="btn" data-go-submit>Add your own memory</button></div>
+    ${folioHTML(folio)}`;
+}
+
+function renderPages(){
+  const { decade, view } = book, list = STORIES[decade], pv = perView();
+  shownPerView = pv;
+  const a = list[view*pv], b = pv === 2 ? list[view*pv+1] : null;
+  const L = $("#pageL"), R = $("#pageR"), di = decadeKeys.indexOf(decade);
+  L.innerHTML = a ? storyHTML(a, decade, view === 0, pageNo(decade, view, 0))
+    : emptyHTML(decade, `No stories from the ${decade}s yet…<br>Were you a child back then?`, di, pageNo(decade, view, 0), true);
+  R.innerHTML = b ? storyHTML(b, decade, false, pageNo(decade, view, 1))
+    : emptyHTML(decade, "Your story could be here!", di + 5, pageNo(decade, view, 1), false);
+  L.scrollTop = R.scrollTop = 0;
+  $("#openBook").style.setProperty("--cover", DECADES[decade].c);
+  $("#openBook").style.setProperty("--tex", `url(images/tex-${DECADES[decade].tex || "twill"}.jpg)`);
+  document.querySelectorAll(".tab").forEach(t => t.classList.toggle("active", t.dataset.decade === decade));
+  const hasPrev = !!neighbour(-1), hasNext = !!neighbour(1);
+  $("#mPrev").disabled = !hasPrev; $("#mNext").disabled = !hasNext;
+  wirePageBits(stage);
+}
+
+/* ---- audio: one player for the whole site ---- */
+const player = new Audio(); let playingBox = null;
+const mmss = t => isFinite(t) ? Math.floor(t/60) + ":" + String(Math.floor(t%60)).padStart(2,"0") : "0:00";
+function paintAudio(){
+  if (!playingBox) return;
+  playingBox.querySelector(".play").textContent = player.paused ? "▶" : "❚❚";
+  playingBox.querySelector(".wave i").style.setProperty("--p", (player.duration ? 100 * player.currentTime / player.duration : 0) + "%");
+  playingBox.querySelector("small").textContent = mmss(player.currentTime) + " / " + mmss(player.duration);
+}
+function stopAudio(){
+  player.pause();
+  if (playingBox) { playingBox.querySelector(".play").textContent = "▶"; playingBox.querySelector(".wave i").style.setProperty("--p","0%"); playingBox.querySelector("small").textContent = "listen"; }
+  playingBox = null;
+}
+["timeupdate","play","pause","loadedmetadata"].forEach(ev => player.addEventListener(ev, paintAudio));
+player.addEventListener("ended", stopAudio);
+function wireAudio(box){
+  box.querySelector(".play").onclick = () => {
+    if (playingBox !== box) { stopAudio(); playingBox = box; player.src = box.dataset.src; }
+    player.paused ? player.play() : player.pause();
+  };
+  box.querySelector(".wave").onclick = e => {            // tap the wave to jump
+    if (playingBox !== box || !player.duration) return;
+    const r = e.currentTarget.getBoundingClientRect();
+    player.currentTime = player.duration * (e.clientX - r.left) / r.width;
+  };
+}
+
+function wirePageBits(root){
+  root.querySelectorAll("#spread > .page .audio.has").forEach(wireAudio);
+  root.querySelectorAll(".postcard").forEach(p => p.onclick = () => p.classList.toggle("flipped"));
+  root.querySelectorAll(".pc-back .foods img").forEach(img => img.onclick = e => {   // tap a dish to see it big
+    if (!img.closest(".postcard").classList.contains("flipped")) return;
+    e.stopPropagation(); showBig(img.getAttribute("src").replace(/\.jpg$/, "-full.jpg"), img.alt);   // the whole, uncropped photo
+  });
+  root.querySelectorAll(".frame").forEach(p => p.onclick = () => enlarge(p));
+  root.querySelectorAll("[data-go-submit]").forEach(b => b.onclick = openSubmit);
+}
+
+/* ---- turning pages ---- */
+function copyOf(page){                         // a picture-perfect copy of a page, for the turning leaf
+  const c = page.cloneNode(true), top = page.scrollTop;
+  c.removeAttribute("id"); c.querySelectorAll("[id]").forEach(e => e.removeAttribute("id"));
+  c.dataset.top = top;
+  return c;
+}
+function face(cls, page){
+  const f = document.createElement("div");
+  f.className = "face " + cls + (page ? "" : " blank");
+  if (page) f.appendChild(page);
+  return f;
+}
+function leaf(side, front, back, extra){
+  const l = document.createElement("div");
+  l.className = `leaf ${side} ${extra||""}`;
+  l.append(face("front", front), face("back", back));
+  return l;
+}
+function mask(side, page){
+  const m = document.createElement("div");
+  m.className = "mask " + side; m.appendChild(page);
+  return m;
+}
+const restoreScroll = root => root.querySelectorAll(".page[data-top]").forEach(p => p.scrollTop = +p.dataset.top);
+
+/* ---- a page turn like real paper: the bottom corner lifts and curls over ----
+   Everything is worked out in "sheet" coordinates: u runs from the spine (0) to the outer edge (W),
+   y from the top (0) to the bottom (H). The corner C=(W,H) travels along an arc to (-W,H);
+   the fold is the line half-way between where the corner was and where it is now. */
+const easeInOut = t => t < .5 ? 4*t*t*t : 1 - Math.pow(-2*t + 2, 3) / 2;
+function clipHalf(poly, M, n, negSide){        // keep the part of a polygon on one side of the fold
+  const side = q => ((q[0]-M[0])*n[0] + (q[1]-M[1])*n[1]) * (negSide ? -1 : 1), out = [];
+  for (let i = 0; i < poly.length; i++){
+    const a = poly[i], b = poly[(i+1) % poly.length], sa = side(a), sb = side(b);
+    if (sa >= 0) out.push(a);
+    if ((sa >= 0) !== (sb >= 0)) { const t = sa / (sa - sb); out.push([a[0]+(b[0]-a[0])*t, a[1]+(b[1]-a[1])*t]); }
+  }
+  return out;
+}
+const polyCSS = pts => pts.length > 2 ? `polygon(${pts.map(q => `${q[0].toFixed(1)}px ${q[1].toFixed(1)}px`).join(",")})` : "polygon(0 0,0 0,0 0)";
+function blankSheet(){ const d = document.createElement("div"); d.className = "page blank-sheet"; return d; }
+function el(cls, css){ const d = document.createElement("div"); d.className = cls; if (css) d.style.cssText = css; return d; }
+
+/* small 2D matrix helpers: [a,b,c,d,e,f] like CSS matrix() */
+const mMul = (m, n) => [m[0]*n[0]+m[2]*n[1], m[1]*n[0]+m[3]*n[1], m[0]*n[2]+m[2]*n[3], m[1]*n[2]+m[3]*n[3], m[0]*n[4]+m[2]*n[5]+m[4], m[1]*n[4]+m[3]*n[5]+m[5]];
+const mInv = m => { const det = m[0]*m[3]-m[1]*m[2]; return [m[3]/det, -m[1]/det, -m[2]/det, m[0]/det, (m[2]*m[5]-m[3]*m[4])/det, (m[1]*m[4]-m[0]*m[5])/det]; };
+const mCSS = m => `matrix(${m.map(v => +v.toFixed(5)).join(",")})`;
+/* a frame whose x-axis runs along v and starts on the fold line (only moves, never repaints) */
+const foldFrame = (M, v, B) => mMul([v[0], v[1], -v[1], v[0], M[0], M[1]], [1,0,0,1,0,-B]);
+
+/* side: 1 = a right-hand page turns to the left, -1 = a left-hand page turns to the right.
+   front / back: what is printed on the two sides of the turning sheet (null = blank paper).
+   still: a copy of the page that must stay visible on the other side until the sheet covers it.
+   under: a copy of the page that lies under the sheet (only when it differs from the real page).
+   The pages are only moved and rotated while they turn – nothing is redrawn – so it stays smooth. */
+function curlTurn({ spread, page, side = 1, front, back, still, stillPage, under, reverse = false, ms = 950, onDone }){
+  const S = side > 0 ? page.offsetLeft : page.offsetLeft + page.offsetWidth;   // the spine
+  const W = page.offsetWidth, H = page.offsetHeight, X0 = page.offsetLeft, BIG = 3 * Math.max(W, H);
+  const abs = (node, x, w, h) => { node.style.cssText += `;position:absolute;left:0;top:0;width:${w}px;height:${h}px;margin:0;transform-origin:0 0;transform:translate(${x}px,0)`; return node; };
+  const box = el("curl", `overflow:${isPhone() ? "hidden" : "visible"}`);
+  if (under) box.appendChild(abs(under, X0, W, H));
+  if (still) box.appendChild(abs(still, stillPage.offsetLeft, W, H));
+  // shadow the turning sheet throws on the page underneath (kept inside that page)
+  const shadowBox = abs(el("curl-pagebox"), X0, W, H), shadow = el("curl-band shadow-under"); shadowBox.appendChild(shadow);
+  // the part of the sheet that is still flat
+  const frontClip = el("curl-clip"), frontPage = front || blankSheet(), frontShade = el("curl-band shade-front");
+  frontPage.appendChild(frontShade); frontClip.appendChild(frontPage);
+  // the part that has curled over, showing the back of the sheet
+  const flapClip = el("curl-clip"), backPage = back || blankSheet(), flapShade = el("curl-band shade-flap");
+  backPage.appendChild(flapShade); flapClip.appendChild(backPage);
+  [frontClip, flapClip].forEach(c => { c.style.width = BIG + "px"; c.style.height = 2*BIG + "px"; });
+  [frontPage, backPage].forEach(pg => { pg.style.cssText += `;position:absolute;left:0;top:0;width:${W}px;height:${H}px;margin:0;transform-origin:0 0`; });
+  const D = Math.hypot(W, H) + 40;                          // the shading strips only need to span the fold
+  [shadow, frontShade, flapShade].forEach(bd => { bd.style.width = "260px"; bd.style.height = 2*D + "px"; });
+  box.append(shadowBox, frontClip, flapClip);
+  spread.appendChild(box);
+  restoreScroll(box);
+
+  const C = [W, H], lift = H * .3;
+  const toScr = [side, 0, 0, 1, S, 0];                     // sheet coordinates → screen
+  const scr = q => [S + side*q[0], q[1]];
+  const Tfront = [1, 0, 0, 1, X0, 0];
+  function frame(t){
+    const th = Math.max(.003, Math.PI * easeInOut(reverse ? 1 - t : t));
+    const P = [W*Math.cos(th), H - lift*Math.sin(th)];
+    const M = [(C[0]+P[0])/2, (C[1]+P[1])/2], len = Math.hypot(P[0]-C[0], P[1]-C[1]) || 1e-6;
+    const n = [(P[0]-C[0])/len, (P[1]-C[1])/len];
+    const Ms = scr(M), ns = [side*n[0], n[1]], k = Math.sin(th);
+    // reflection across the fold, in sheet coordinates, then the back side's own flip
+    const R = [1-2*n[0]*n[0], -2*n[0]*n[1], -2*n[0]*n[1], 1-2*n[1]*n[1], 0, 0];
+    const Rm = mMul([1,0,0,1,M[0],M[1]], mMul(R, [1,0,0,1,-M[0],-M[1]]));
+    const backLocal = side > 0 ? [-1, 0, 0, 1, W, 0] : [1, 0, 0, 1, 0, 0];
+    const Tback = mMul(toScr, mMul(Rm, backLocal));
+    const K = foldFrame(Ms, ns, BIG);                       // keeps the side the corner moved to
+    frontClip.style.transform = mCSS(K);   frontPage.style.transform = mCSS(mMul(mInv(K), Tfront));
+    flapClip.style.transform = mCSS(K);    backPage.style.transform = mCSS(mMul(mInv(K), Tback));
+    const bandOut = foldFrame(Ms, ns, D), bandIn = foldFrame(Ms, [-ns[0], -ns[1]], D);
+    frontShade.style.transform = mCSS(mMul(mInv(Tfront), bandOut));  frontShade.style.opacity = .35 + .65*k;
+    flapShade.style.transform = mCSS(mMul(mInv(Tback), bandOut));
+    shadow.style.transform = mCSS(mMul([1,0,0,1,-X0,0], bandIn));    shadow.style.opacity = k;
+  }
+  frame(0);
+  let start = null;
+  const step = now => {
+    if (start === null) start = now;
+    const t = Math.min(1, (now - start) / ms);
+    frame(t);
+    if (t < 1) requestAnimationFrame(step); else { box.remove(); onDone && onDone(); }
+  };
+  requestAnimationFrame(step);
+  return box;
+}
+
+function goTo(target, dir){
+  if (!target || turning) return;
+  const spread = $("#spread"), L = $("#pageL"), R = $("#pageR");
+  stopAudio();
+  if (calm()) { book = target; renderPages(); return; }
+  turning = true;
+  const oldL = copyOf(L), oldR = copyOf(R);
+  book = target; renderPages();
+  const done = () => { turning = false; };
+  if (isPhone()) {                             // one page: it curls away to the left, or curls back in
+    if (dir > 0) curlTurn({ spread, page:L, front:oldL, onDone:done });
+    else curlTurn({ spread, page:L, front:copyOf(L), under:oldL, reverse:true, onDone:done });
+  } else if (dir > 0) {                        // right page turns over and becomes the new left page
+    curlTurn({ spread, page:R, side:1, front:oldR, back:copyOf(L), still:oldL, stillPage:L, onDone:done });
+  } else {                                     // left page turns back and becomes the new right page
+    curlTurn({ spread, page:L, side:-1, front:oldL, back:copyOf(R), still:oldR, stillPage:R, onDone:done });
+  }
+}
+
+/* ---- the cover opens, a couple of pages curl past, then you read ---- */
+function playOpening(book_el, title, small, stick){
+  if (calm()) return;
+  const spread = book_el.querySelector(".spread"), L = book_el.querySelector(".page.left"), phone = isPhone();
+  const pages = book_el.querySelectorAll(".spread > .page");
+  const shown = [...pages].find(p => p.offsetWidth > 0 && getComputedStyle(p).display !== "none") || L;
+  const right = phone ? shown : book_el.querySelector(".page.right");
+  turning = true;
+  book_el.classList.add("opening");
+  pages.forEach(p => { p.classList.remove("fade-in-text"); p.classList.add("hush"); });   // blank paper while the pages turn
+  L.style.visibility = phone ? "" : "hidden";
+  const cover = document.createElement("div");
+  cover.className = "front-cover";
+  const front = face("front", null); front.classList.remove("blank");
+  front.innerHTML = `<p class="cv-small">${small}</p><p class="cv-big">${title}</p><img class="cv-stick" src="${stick}" alt="">`;
+  cover.append(front, face("back", null));
+  book_el.querySelector(".book-body").appendChild(cover);
+  let finished = false;
+  const done = () => {
+    if (finished) return; finished = true;
+    cover.remove(); book_el.classList.remove("opening"); L.style.visibility = ""; turning = false;
+    pages.forEach(p => { p.classList.add("fade-in-text"); p.classList.remove("hush"); });   // now the words fade in
+  };
+  const flutter = () => {
+    const turns = phone ? 1 : 2;
+    let left = turns;
+    for (let i = 0; i < turns; i++) setTimeout(() => {
+      if (!spread.isConnected) return;
+      curlTurn({ spread, page:right, side:1, ms:700, onDone:() => { if (--left === 0) done(); } });
+    }, i * 230);
+  };
+  cover.addEventListener("animationend", e => {         // the cover has landed: now the pages curl past
+    if (e.target !== cover) return;
+    cover.remove(); book_el.classList.remove("opening"); L.style.visibility = "";
+    flutter();
+  });
+  setTimeout(() => { if (cover.isConnected) { cover.remove(); flutter(); } }, 2200);
+  setTimeout(done, 4200);
+}
+
+function openBook(decade){
+  book = { decade, view:0 };
+  const tabs = decadeKeys.map(d => `<button class="tab" data-decade="${d}" style="--c:${DECADES[d].c};--img:url(images/tab-${d}.png);--pt:${TAB_TEXT_TOP[d] || 12}px">${d}</button>`).join("");
+  openOverlay(`
+    <div class="open-book book-view" id="openBook">
+      <nav class="tabs" aria-label="Decades">${tabs}</nav>
+      <div class="book-body"><div class="cover-board">
+        <div class="spread" id="spread">
+          <section class="page left" id="pageL"></section>
+          <section class="page right" id="pageR"></section>
+        </div>
+      </div></div>
+      <div class="book-nav"><button class="btn ghost" id="mPrev">← previous page</button><span class="hint-d">or use the ← → keys</span><span class="hint-m">or swipe</span><button class="btn" id="mNext">next page →</button></div>
+    </div>`);
+  stage.querySelectorAll(".tab").forEach(t => t.onclick = () => {
+    if (t.dataset.decade === book.decade) return;
+    const dir = decadeKeys.indexOf(t.dataset.decade) > decadeKeys.indexOf(book.decade) ? 1 : -1;
+    goTo({ decade:t.dataset.decade, view:0 }, dir);
+  });
+  $("#mPrev").onclick = () => goTo(neighbour(-1), -1);
+  $("#mNext").onclick = () => goTo(neighbour(1), 1);
+  /* swipe left / right to turn the page */
+  let sx = 0, sy = 0;
+  const sp = $("#spread");
+  sp.addEventListener("touchstart", e => { sx = e.touches[0].clientX; sy = e.touches[0].clientY; }, { passive:true });
+  sp.addEventListener("touchend", e => {
+    const dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy;
+    if (Math.abs(dx) > 60 && Math.abs(dy) < 50) goTo(neighbour(dx < 0 ? 1 : -1), dx < 0 ? 1 : -1);
+  }, { passive:true });
+  renderPages();
+  playOpening($("#openBook"), decade + "s", "Childhood Memories", sticker(decadeKeys.indexOf(decade) * 3));
+}
+/* turning the phone / resizing the window switches between one and two pages */
+addEventListener("resize", () => {
+  if (!$("#mPrev") || turning || perView() === shownPerView) return;
+  book.view = Math.min(book.view, viewsOf(book.decade) - 1); renderPages();
+});
+
+/* ---------- click a photo to enlarge it ---------- */
+function showBig(src, caption){
+  lightbox.innerHTML = `<figure class="big-photo"><img src="${src}" alt=""><figcaption>${esc(caption)}</figcaption></figure>`;
+  lightbox.classList.add("open");
+}
+function enlarge(p){
+  const photo = p.querySelector(".screen img");
+  lightbox.innerHTML = "";
+  if (photo) {                                  // a real photo: show the whole picture, not cropped by the camera
+    showBig(photo.src, photo.alt); return;
+  } else {
+    const clone = p.cloneNode(true);
+    clone.style.setProperty("--rot","0deg");
+    lightbox.appendChild(clone);
+  }
+  lightbox.classList.add("open");
+}
+lightbox.onclick = () => lightbox.classList.remove("open");
+
+/* ---------- MEMORY JAR ---------- */
+/* a ragged outline for a note torn from a notebook: small random bites along every edge */
+function tornEdge(){
+  const pts = [], rnd = (a, b) => a + Math.random() * (b - a);
+  const edge = (from, to, fixed, horizontal, inward) => {
+    for (let t = from; from < to ? t < to : t > to; t += (from < to ? 1 : -1) * rnd(2.2, 5.5)) {
+      const d = Math.random() < .18 ? rnd(2.4, 4.2) : rnd(0, 2.2);        // now and then a bigger tear
+      const v = fixed + inward * d;
+      pts.push(horizontal ? `${t.toFixed(1)}% ${v.toFixed(1)}%` : `${v.toFixed(1)}% ${t.toFixed(1)}%`);
+    }
+  };
+  edge(0, 100, 0, true, 1);      // top, left → right
+  edge(0, 100, 100, false, -1);  // right, top → bottom
+  edge(100, 0, 100, true, -1);   // bottom, right → left
+  edge(100, 0, 0, false, 1);     // left, bottom → top
+  return `polygon(${pts.join(",")})`;
+}
+function openJar(){
+  openOverlay(`
+    <div class="jar-view">
+      <div class="jar-big" id="jarBig">${jarHTML(true)}</div>
+      <div class="jar-side">
+        <h2>Memory Jar</h2>
+        <p>Short memories from around the world</p>
+        <div class="board"><img class="clip" src="images/clip-orange.webp" alt=""><div id="noteOut" style="width:100%"><div class="empty-note">Pick a paper ball from the jar –<br>it will be clipped here!</div></div></div>
+        <p><button class="btn" id="randomNote">Open a random memory →</button></p>
+      </div>
+    </div>`);
+  const show = i => {
+    const n = JAR_NOTES[i];
+    $("#noteOut").innerHTML = `<div class="sticky unfold" style="--c:${NOTE_COLOURS[i % NOTE_COLOURS.length]};--tear:${tornEdge()}"><span class="who">${esc(n.who)}</span>${esc(n.text)}<img class="smile" src="images/star-smile.webp" alt=""></div>`;
+    const j = $("#jarBig"); j.classList.remove("shake"); void j.offsetWidth; j.classList.add("shake");
+  };
+  /* each paper ball holds several memories: tap it again for the next one */
+  const turns = Array(BALLS).fill(0);
+  stage.querySelectorAll(".jar-big .ball").forEach(b => b.onclick = () => {
+    const k = +b.dataset.b, i = (k + turns[k] * BALLS) % JAR_NOTES.length;
+    turns[k]++; show(i); b.classList.add("read");
+  });
+  $("#randomNote").onclick = () => show(Math.floor(Math.random() * JAR_NOTES.length));
+}
+
+/* ---------- SUBMIT YOUR OWN STORY (step by step) ---------- */
+let form = { step:0, answers:{} };
+const STEP_NAMES = ["About you", ...QUESTIONS.map(q => q.topic)];
+
+function openSubmit(){
+  form = { step:0, answers:{} };
+  openOverlay(`
+    <div class="open-book form-view" id="openBook" style="--cover:${SUBMIT_BOOK.c};--tex:url(images/tex-${SUBMIT_BOOK.tex}.jpg)">
+      <div class="book-body"><div class="cover-board">
+        <div class="spread" id="spread">
+          <section class="page left" id="pageL"></section>
+          <section class="page right" id="pageR"></section>
+        </div>
+      </div></div>
+    </div>`);
+  renderForm();
+  playOpening($("#openBook"), "Your story", "Childhood Memories", "images/flower-pink.webp");
+}
+
+function saveCurrent(){
+  stage.querySelectorAll("#spread > .page [data-key]").forEach(el => form.answers[el.dataset.key] = el.value);
+}
+
+function renderForm(){
+  const s = form.step, last = STEP_NAMES.length - 1;
+  $("#pageL").innerHTML = `
+    <p class="run-head"><span>Childhood Memories</span><span>your story</span></p>
+    <h2 class="form-title">Add your own memory!</h2>
+    <p class="q-small" style="margin-top:6px">Answer a few questions – it only takes a few minutes. Every question is optional.</p>
+    <ol class="steps">${STEP_NAMES.map((n,i) => `<li class="${i<s?'done':i===s?'current':''}">${i===0?n:i+'. '+n}</li>`).join("")}</ol>
+    <img class="form-deco" src="images/tulip.webp" alt="">`;
+
+  const v = k => esc(form.answers[k] || "");
+  let right;
+  if (s === 0) {
+    right = `
+      <p class="q">First, a little about you</p>
+      <p class="q-small">So we can put your story in the right book.</p>
+      <label class="field">Your first name (or leave empty to stay anonymous)<input data-key="name" value="${v("name")}"></label>
+      <label class="field">Country you grew up in<input data-key="country" value="${v("country")}"></label>
+      <label class="field">Year you were born<input data-key="year" type="number" min="1940" max="2025" value="${v("year")}"></label>
+      <label class="field">Give your memory a title<input data-key="title" placeholder="e.g. A summer in the village" value="${v("title")}"></label>`;
+  } else {
+    const q = QUESTIONS[s-1];
+    right = `
+      <p class="q">${s}. ${esc(q.q)}</p>
+      ${q.hint ? `<p class="q-small">(${esc(q.hint)})</p>` : ""}
+      <label class="field"><textarea data-key="q${s}" placeholder="Type your answer here…">${v("q"+s)}</textarea></label>
+      <div class="uploads">
+        <label class="upload">＋ add photos<input type="file" accept="image/*" multiple></label>
+      </div>`;
+  }
+  $("#pageR").innerHTML = `
+    <p class="run-head"><span>step ${s+1} of ${STEP_NAMES.length}</span><span>${STEP_NAMES[s]}</span></p>
+    <div class="m-only"><h2 class="form-title">Add your own memory!</h2><p class="q-small" style="margin-top:4px">Every question is optional.</p></div>
+    ${right}
+    <div class="form-nav">
+      ${s > 0 ? `<button class="btn ghost" id="fBack">← back</button>` : `<span></span>`}
+      <button class="btn" id="fNext">${s === last ? "Put it on the shelf!" : "next →"}</button>
+    </div>`;
+
+  stage.querySelectorAll(".upload input").forEach(inp => inp.onchange = () => {
+    if (inp.files.length) inp.parentElement.firstChild.textContent = `✓ ${inp.files.length} file${inp.files.length>1?'s':''} added `;
+  });
+  if ($("#fBack")) $("#fBack").onclick = () => { saveCurrent(); form.step--; renderForm(); };
+  $("#fNext").onclick = () => {
+    saveCurrent();
+    if (s === last) return finishForm();
+    form.step++; renderForm();
+    $("#pageR").scrollTop = 0;
+  };
+}
+
+function finishForm(){
+  /* ⚠ A page like this can't store submissions on its own.
+     To really receive stories, connect a free form service (e.g. Formspree)
+     and send `form.answers` to it here. For now we just say thank you. */
+  console.log("Submitted story:", form.answers);
+  const thanks = `<span style="font-family:var(--fancy-font);font-size:40px">Thank you!</span><span>Your memory has been added to our library.</span>`;
+  $("#pageL").innerHTML = `<div class="empty-page"><img src="images/star-smile.webp" alt="">${thanks}</div>`;
+  $("#pageR").innerHTML = `<div class="empty-page"><span class="m-only"><img src="images/star-smile.webp" alt=""><br>${thanks}</span><span>Want to read other people's stories?</span><button class="btn" id="backShelf">Back to the shelf</button></div>`;
+  $("#backShelf").onclick = closeOverlay;
+}
+
+/* ---------- keyboard ---------- */
+document.addEventListener("keydown", e => {
+  if (e.key === "Escape") { if (lightbox.classList.contains("open")) lightbox.classList.remove("open"); else closeOverlay(); }
+  if (!overlay.classList.contains("open") || !$("#mPrev")) return;
+  if (e.key === "ArrowRight") goTo(neighbour(1), 1);
+  if (e.key === "ArrowLeft") goTo(neighbour(-1), -1);
+});
+
+drawShelf();
+</script>
+</body>
+</html>
